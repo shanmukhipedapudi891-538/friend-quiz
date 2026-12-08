@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Much You Know About Me?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lucida Handwriting', 'Comic Sans MS', cursive, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f3e8ff 0%, #fbcfe8 50%, #e9d5ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #4a044e;
+        }
+        .game-container {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            border: 3px solid #d946ef;
+            border-radius: 25px;
+            max-width: 650px;
+            width: 100%;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(168, 85, 247, 0.25);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        h1 {
+            color: #9333ea;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px #f0abfc;
+        }
+        .subtitle {
+            color: #c026d3;
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 14px 20px;
+            border: 2px solid #c084fc;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            color: #6b21a8;
+            background: #faf5ff;
+            outline: none;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input[type="text"]:focus {
+            border-color: #ec4899;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+        }
+        .btn {
+            background: linear-gradient(45deg, #a855f7, #ec4899);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(217, 70, 239, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(217, 70, 239, 0.6);
+        }
+        .progress-bar-container {
+            width: 100%;
+            background: #f3e8ff;
+            border-radius: 15px;
+            height: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid #d8b4fe;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #c084fc, #ec4899);
+            transition: width 0.4s ease;
+        }
+        .question-text {
+            font-size: 1.35rem;
+            color: #701a75;
+            margin-bottom: 20px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .option-card {
+            background: linear-gradient(145deg, #fdf4ff, #fae8ff);
+            border: 2px solid #e879f9;
+            border-radius: 18px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .option-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(145deg, #f5d0fe, #fbcfe8);
+            border-color: #db2777;
+            box-shadow: 0 8px 18px rgba(219, 39, 119, 0.25);
+        }
+        .option-img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border: 2px solid #c084fc;
+            background: #fff;
+        }
+        .option-label {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #86198f;
+        }
+        .hidden {
+            display: none;
+        }
+        .result-box {
+            background: #fdf4ff;
+            border: 2px dashed #d946ef;
+            border-radius: 18px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .result-box p {
+            margin-bottom: 8px;
+            color: #581c87;
+        }
+        .score-highlight {
+            font-size: 2.2rem;
+            color: #db2777;
+            margin: 10px 0;
+        }
+        .locked-badge {
+            background: #fce7f3;
+            color: #be185d;
+            border: 1px solid #f472b6;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #9333ea, #db2777);
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(147, 51, 234, 0.4);
+        }
+        @media (max-width: 500px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <!-- 1. Welcome & Name Screen -->
+        <div id="start-screen">
+            <h1>✨ How Much You Know About Me? ✨</h1>
+            <p class="subtitle">Let's play a fun game to test our bond! 💜🩷</p>
+            <p style="font-size: 0.85rem; color: #a21caf; margin-bottom: 15px;">(Note: You can play this game only ONCE! 🔒)</p>
+            <input type="text" id="player-name" placeholder="Enter your sweet name..." required>
+            <br>
+            <button class="btn" onclick="startGame()">Start Game 🎮</button>
+        </div>
+
+        <!-- 2. Quiz Screen -->
+        <div id="quiz-screen" class="hidden">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p id="question-counter" style="color: #a21caf; font-size: 0.9rem; margin-bottom: 8px;"></p>
+            <h2 class="question-text" id="question-text"></h2>
+            <div class="options-grid" id="options-container"></div>
+        </div>
+
+        <!-- 3. Result & Progress Screen (One-Time Lock) -->
+        <div id="result-screen" class="hidden">
+            <div class="locked-badge">🔒 Attempt Completed (1/1 Chance Used)</div>
+            <h1>🎉 Your Final Result 🎉</h1>
+            <p class="subtitle" id="player-greeting"></p>
+            <div class="score-highlight" id="final-score"></div>
+            
+            <div class="result-box" id="summary-details"></div>
+
+            <p style="font-size: 0.9rem; color: #86198f; margin-bottom: 10px;">
+                Take a screenshot or click below to send your answers to me! 💌
+            </p>
+            <a id="whatsapp-share" class="whatsapp-btn" target="_blank">Send My Answers 📲</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "1. What do I mean to you? 💖",
+                isOpinion: true,
+                options: [
+                    { text: "Family", img: "https://unsplash.com" },
+                    { text: "Friend", img: "https://unsplash.com" },
+                    { text: "Bestie", img: "https://unsplash.com" },
+                    { text: "Lifeline", img: "https://unsplash.com" }
+                ]
+            },
+            {
+                question: "2. Which is my favorite car? 🚘",
+                correct: "Thar Roxx",
+                options: [
+                    { text: "BMW", img: "https://unsplash.com" },
+                    { text: "Audi", img: "https://unsplash.com" },
+                    { text: "Thar Roxx", img: "https://unsplash.com" },
+                    { text: "Tesla", img: "https://unsplash.com" }
+                ]
+            },
+            {
+                question: "3. What is my favorite food? 🍫",
+                correct: "Chocolate",
+                options: [
+                    { text: "Pani Puri", img: "https://unsplash.com" },
+                    { text: "Chocolate", img: "https://unsplash.com" },
+                    { text: "Biryani", img: "https://unsplash.com" },
+                    { text: "Roti", img: "https://unsplash.com" }
+                ]
+            },
+            {
+                question: "4. When is my birth date? 🎂",
+                correct: "25 April",
+                options: [
+                    { text: "25 April", img: "https://unsplash.com" },
+                    { text: "24 April", img: "https://unsplash.com" },
+                    { text: "23 April", img: "https://unsplash.com" },
+                    { text: "25 August", img: "https://unsplash.com" }
+                ]
